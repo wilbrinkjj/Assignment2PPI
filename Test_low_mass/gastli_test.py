@@ -11,28 +11,41 @@ import numpy as np
 my_coupling = cpl.coupling()
 
 # Input for interior
-# Tryin a 2 M_Earth planet
-M_P = 2.
+# Venus Mass in Earth masses
+M_P = 0.815
 # Internal temperature
-# I put the surface temperature
-Tintpl = 288.
+# This mimics an Earth-like internal heat flux
+Tintpl = 30
 # Equilibrium temperature
-# I put Earth's blackbody temperature
-Teqpl = 255.
+# I put Venus' blackbody temperature
+Teqpl = 230
 # Core mass fraction
 # High number
 CMF = 0.99
 
 # Envelope log-metallicity is solar
 # I'd try putting it higher but it crashes
+# It's the envelope so it shouldn't matter much
 log_FeHpl = 0
 # C/O ratio is solar
 CO_planet = 0.55
 # Run coupled interior-atmosphere model
 my_coupling.main(M_P, CMF, Teqpl, Tintpl, CO=CO_planet, log_FeH=log_FeHpl)
 
-#This number is negative, which is probablt wrong
-print(my_coupling.Rtot/11.2)
+
+
+# Composition input
+print("log(Fe/H) atm [x solar] (input) = ",my_coupling.myatmmodel.log_FeH)
+print("C/O atm (input) = ",my_coupling.myatmmodel.CO)
+# Output
+print("Zenv (output) = ",my_coupling.myatmmodel.Zenv_pl)
+print("Total planet mass M [M_earth] = ",my_coupling.Mtot)
+print("Temperature at 1000 bar [K] = ",my_coupling.T_surf)
+print("Planet bulk radius [R_earth] = ",my_coupling.Rbulk_Rjup*11.2)
+print("log10_g: Planet surface gravity (1000 bar) [cm/s2] = ",np.log10(my_coupling.g_surf_planet))
+print("Total planet radius [R_earth] = ",my_coupling.Rtot*11.2)
+tmm = my_coupling.Mtot*CMF + my_coupling.Mtot*(1-CMF)*my_coupling.myatmmodel.Zenv_pl
+print("Total metal mass [M_earth] = ",tmm)
 
 # more modules
 import gastli.constants as cte
