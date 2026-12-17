@@ -5,12 +5,11 @@ import gastli.Coupling as cpl
 import subprocess
 os.environ['GASTLI_input_data_path'] = r"Users\ADMIN\Documents\DELFT\gastli_input_data" + "\\"
 
-mass, g_IR, cif, Psurf, Z_env, CO_ratio, k_IR, pow_l, R_guess = map(float, sys.argv[1:10])
-file_name = sys.argv[10]
+mass, g_IR, cif, Psurf, Z_env, CO_ratio, k_IR, Tintpl, pow_l, R_guess = map(float, sys.argv[1:11])
+file_name = sys.argv[11]
 
 #HARDCODED
 Rjup, Teqpl = 11.2, 328.
-Tintpl= 30
 CMF = 0.999
 
 my_coupling = cpl.coupling(pow_law_formass=pow_l)

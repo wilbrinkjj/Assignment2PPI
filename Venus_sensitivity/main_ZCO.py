@@ -51,7 +51,7 @@ for i_CO, CO_r in enumerate(CO_planet):
             R_guess = 0.95
             p_guess = 0.28
             try:
-                res = subprocess.run([sys.executable, "run_one.py", str(M_P),  str(g_IR), str(0.37), str(92), str(Z_env), str(CO_r), str(k_IR), str(p_guess), str(R_guess), filepath], timeout=600)
+                res = subprocess.run([sys.executable, "run_one.py", str(M_P),  str(g_IR), str(0.37), str(92), str(Z_env), str(CO_r), str(k_IR), str(Tintpl), (p_guess), str(R_guess), filepath], timeout=600)
             except:
                 failed_counter += 1
                 print("Failure ", failed_counter)
