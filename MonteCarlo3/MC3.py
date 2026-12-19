@@ -342,7 +342,7 @@ def log_probability(theta, x, y, yerr):
 
 
 #Define walkers
-nwlk = 32
+nwlk = 48
 pos = np.zeros((nwlk, 5))
 pos[:,0] = np.random.uniform(gIR_min, gIR_max, nwlk)                   # g_IR: uniform
 pos[:,1] = np.random.uniform(CIF_min, CIF_max, nwlk)             # CIF: uniform
