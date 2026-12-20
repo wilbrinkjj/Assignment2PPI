@@ -59,6 +59,19 @@ print(f"Core pressure: {p[i]/1e5} bar")
 print(f"Core temperature: {T[i]} K")
 print(f"Core gravity: {g[i]} m/s2")
 
+# Export interior profiles for MATLAB
+# columns: radius [R_earth], gravity [m/s2], pressure [GPa], temperature [K], density [kg/m3]
+radius = my_coupling.myplanet.r / cte.constants.r_e
+np.savetxt('interior_profiles.csv',
+           np.column_stack([radius,
+                            my_coupling.myplanet.g,
+                            my_coupling.myplanet.P / 1e9,
+                            my_coupling.myplanet.T,
+                            my_coupling.myplanet.rho]),
+           delimiter=',',
+           header='radius_Rearth,gravity_ms2,pressure_GPa,temperature_K,density_kgm3',
+           comments='')
+
 # more modules
 
 import matplotlib.pyplot as plt
