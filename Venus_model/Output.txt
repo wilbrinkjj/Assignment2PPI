@@ -1,0 +1,8 @@
+Total planet mass M [M_earth] =  0.8150780924934855
+Temperature at surface =  734.370189968818
+Planet bulk radius [R_earth] =  0.9709265336492804
+Total planet radius [R_earth] =  1.021816595578221
+Core radius: 1.0006992035643514 R_venus
+Core pressure: 902.3833650898958 bar
+Core temperature: 1108.3079621073111 K
+Core gravity: 8.849644781235916 m/s2
